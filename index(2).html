@@ -1,0 +1,413 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escuela de Canasta Ale y Mau</title>
+<style>
+:root{
+  --bg:#f4efe6;--paper:#fffdf8;--ink:#172019;--muted:#687068;
+  --green:#174d3a;--green2:#236a50;--gold:#d9a441;--red:#b53b42;
+  --line:#ded7c9;--soft:#eee8dc;--shadow:0 10px 30px rgba(28,41,33,.10)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}
+.hero{padding:34px 20px 28px;background:linear-gradient(145deg,#123b2f,#1d654b);color:white}
+.wrap{max-width:980px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:800;opacity:.82}
+h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:.96;margin:.4rem 0 .9rem}
+.hero p{max-width:720px;font-size:1.06rem;line-height:1.55;opacity:.93}
+.progress-shell{margin-top:22px;background:rgba(255,255,255,.2);border-radius:999px;height:10px;overflow:hidden}
+.progress{height:100%;width:0;background:var(--gold);transition:.3s}
+nav{position:sticky;top:0;z-index:20;background:rgba(244,239,230,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navrow{display:flex;gap:8px;overflow:auto;padding:10px 16px}
+.navrow button{white-space:nowrap;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 13px;cursor:pointer}
+.navrow button.active{background:var(--green);color:white;border-color:var(--green)}
+main{padding:28px 16px 64px}
+.section{display:none}
+.section.active{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px;box-shadow:var(--shadow)}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:.1rem 0 1rem}
+h3{margin:0 0 .7rem}
+.lead{font-size:1.08rem;line-height:1.62;color:#334039}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.stat{padding:18px;border-radius:18px;background:#f2eee5;border:1px solid var(--line)}
+.stat strong{display:block;font-size:1.65rem;color:var(--green)}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#e6f0ea;color:var(--green);font-weight:750;font-size:.8rem}
+.rule{padding:14px 0;border-top:1px solid var(--line)}
+.rule:first-child{border-top:0}
+.rule b{color:var(--green)}
+.table{width:100%;border-collapse:collapse;margin-top:8px}
+.table th,.table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}
+.table th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.btn{border:0;border-radius:14px;padding:12px 16px;background:var(--green);color:white;font-weight:750;cursor:pointer}
+.btn.secondary{background:#ece7dc;color:var(--ink)}
+.btn.gold{background:var(--gold);color:#282014}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.quiz-option{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:white;cursor:pointer}
+.quiz-option.correct{background:#e6f3eb;border-color:#4a9b6c}
+.quiz-option.wrong{background:#fae7e6;border-color:#c66}
+.feedback{display:none;margin-top:12px;padding:13px;border-radius:14px;background:#f1ede4;line-height:1.45}
+.scorebox{font-size:1.2rem;font-weight:800;padding:16px;border-radius:16px;background:#e7f0eb;color:var(--green)}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.playcard{width:58px;height:82px;border-radius:10px;background:white;border:1px solid #bbb;box-shadow:0 3px 8px rgba(0,0,0,.08);display:grid;place-items:center;font-weight:850;font-size:1.15rem}
+.red{color:var(--red)} .dark{color:#202520}
+.warn{border-left:5px solid var(--gold);padding:14px 16px;background:#fff6dd;border-radius:12px}
+.danger{border-left:5px solid var(--red);padding:14px 16px;background:#fdeceb;border-radius:12px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800}
+.step{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;margin:14px 0}
+.stepnum{width:42px;height:42px;border-radius:50%;background:var(--green);color:white;display:grid;place-items:center;font-weight:800}
+.diagram{background:#edf4ef;border:1px solid #cddfd3;border-radius:18px;padding:18px;text-align:center;font-weight:700}
+.seatgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:16px auto}
+.seat{padding:18px;border-radius:16px;background:#f1ece2;border:1px solid var(--line)}
+.teamA{border:2px solid var(--green)} .teamB{border:2px solid var(--gold)}
+.timeline{display:grid;gap:10px}
+.timeline .item{padding:14px;border-radius:14px;background:#f2eee5;border-left:5px solid var(--green)}
+.calc-row{display:grid;grid-template-columns:1fr 120px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.calc-row input{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px}
+.total{font-size:2rem;font-weight:900;color:var(--green)}
+.small{font-size:.9rem;color:var(--muted)}
+@media(max-width:600px){.card{padding:18px}.calc-row{grid-template-columns:1fr 90px}.playcard{width:50px;height:72px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Curso para principiantes</div>
+    <h1>Escuela de Canasta Ale y Mau</h1>
+    <p>Aprende desde cero cómo se forman los equipos, cómo transcurre una mano, cómo se hacen las canastas y cuáles son las reglas especiales de nuestra mesa.</p>
+    <div class="progress-shell"><div id="progress" class="progress"></div></div>
+  </div>
+</header>
+
+<nav>
+<div class="wrap navrow" id="nav">
+  <button data-target="inicio" class="active">Inicio</button>
+  <button data-target="equipos">Equipos</button>
+  <button data-target="cartas">Las cartas</button>
+  <button data-target="mano">Una mano</button>
+  <button data-target="turno">Tu turno</button>
+  <button data-target="bajadas">Bajadas</button>
+  <button data-target="canastas">Canastas</button>
+  <button data-target="apertura">Apertura</button>
+  <button data-target="pozo">El pozo</button>
+  <button data-target="cierre">Cerrar</button>
+  <button data-target="especiales">Especiales</button>
+  <button data-target="puntos">Puntos</button>
+  <button data-target="practica">Práctica</button>
+  <button data-target="examen">Examen</button>
+  <button data-target="acordeon">Acordeón</button>
+  <button data-target="marcador">Marcador</button>
+</div>
+</nav>
+
+<main class="wrap">
+
+<section id="inicio" class="section active">
+<div class="card">
+<span class="badge">Duración estimada: 30 minutos</span>
+<h2>Bienvenidos</h2>
+<p class="lead">La canasta se juega por parejas. El objetivo es formar grupos de cartas iguales, convertirlos en canastas de siete cartas y sumar más puntos que el equipo rival. La partida termina cuando una pareja alcanza <b>7,500 puntos</b>.</p>
+<div class="grid">
+  <div class="stat"><strong>4</strong>jugadores</div>
+  <div class="stat"><strong>2</strong>equipos</div>
+  <div class="stat"><strong>11</strong>cartas por jugador</div>
+  <div class="stat"><strong>7</strong>cartas forman una canasta</div>
+</div>
+<div class="actions"><button class="btn" onclick="go('equipos')">Empezar</button></div>
+</div>
+</section>
+
+<section id="equipos" class="section">
+<div class="card">
+<h2>1. Cómo se forman los equipos</h2>
+<p class="lead">Se juega con cuatro personas divididas en dos parejas. Tu compañero se sienta frente a ti y los turnos avanzan alrededor de la mesa.</p>
+<div class="seatgrid">
+  <div class="seat teamA">Equipo A<br><b>Jugador 1</b></div>
+  <div class="seat teamB">Equipo B<br><b>Jugador 2</b></div>
+  <div class="seat teamB">Equipo B<br><b>Jugador 4</b></div>
+  <div class="seat teamA">Equipo A<br><b>Jugador 3</b></div>
+</div>
+<div class="warn">Los compañeros comparten las bajadas y canastas, pero no pueden decirse qué cartas tienen.</div>
+<div class="actions"><button class="btn secondary" onclick="go('inicio')">Atrás</button><button class="btn" onclick="complete('equipos');go('cartas')">Siguiente</button></div>
+</div>
+</section>
+
+<section id="cartas" class="section">
+<div class="card">
+<h2>2. Las cartas que necesitas reconocer</h2>
+<p class="lead">Hay cartas naturales, comodines y treses especiales.</p>
+<div class="grid">
+  <div class="stat"><strong>Naturales</strong>4, 5, 6, 7, 8, 9, 10, J, Q, K y As.</div>
+  <div class="stat"><strong>Comodines</strong>Los dos y los jokers pueden representar otras cartas.</div>
+  <div class="stat"><strong>Tres negro</strong>Vale 5 puntos y tiene funciones defensivas.</div>
+  <div class="stat"><strong>Tres rojo</strong>Se baja aparte y vale 200 puntos.</div>
+</div>
+<h3 style="margin-top:20px">Valores</h3>
+<table class="table">
+<tr><th>Carta</th><th>Valor</th></tr>
+<tr><td>Joker</td><td>50</td></tr>
+<tr><td>Dos</td><td>20</td></tr>
+<tr><td>As</td><td>20</td></tr>
+<tr><td>8 al Rey</td><td>10</td></tr>
+<tr><td>4, 5, 6 y 7</td><td>5</td></tr>
+<tr><td>Tres negro</td><td>5</td></tr>
+<tr><td>Tres rojo</td><td>200</td></tr>
+</table>
+<div class="actions"><button class="btn secondary" onclick="go('equipos')">Atrás</button><button class="btn" onclick="complete('cartas');go('mano')">Siguiente</button></div>
+</div>
+</section>
+
+<section id="mano" class="section">
+<div class="card">
+<h2>3. Cómo comienza y termina una mano</h2>
+<div class="step"><div class="stepnum">1</div><div><b>Se reparten 11 cartas</b> a cada jugador.</div></div>
+<div class="step"><div class="stepnum">2</div><div><b>Se forma el pozo inicial</b> con 6 cartas boca abajo y una séptima volteada.</div></div>
+<div class="step"><div class="stepnum">3</div><div><b>Los jugadores toman turnos</b> para robar, bajar, agregar cartas y descartar.</div></div>
+<div class="step"><div class="stepnum">4</div><div><b>La mano termina</b> cuando un jugador se queda sin cartas.</div></div>
+<div class="step"><div class="stepnum">5</div><div><b>Se cuentan los puntos</b> de ambos equipos y comienza una nueva mano.</div></div>
+<div class="diagram">Reparto → Turnos → Canastas → Un jugador se queda sin cartas → Conteo</div>
+<div class="actions"><button class="btn secondary" onclick="go('cartas')">Atrás</button><button class="btn" onclick="complete('mano');go('turno')">Siguiente</button></div>
+</div>
+</section>
+
+<section id="turno" class="section">
+<div class="card">
+<h2>4. Anatomía de un turno</h2>
+<p class="lead">Cada turno sigue este orden:</p>
+<div class="timeline">
+<div class="item"><b>1. Tomas cartas</b><br>Robas del mazo o te llevas el pozo si cumples las condiciones.</div>
+<div class="item"><b>2. Bajas juegos</b><br>Puedes iniciar grupos nuevos si tu equipo ya abrió o si completas la apertura.</div>
+<div class="item"><b>3. Agregas cartas</b><br>Puedes poner cartas sobre las bajadas de tu pareja.</div>
+<div class="item"><b>4. Revisas si puedes irte</b><br>Para irte debes quedarte sin cartas.</div>
+<div class="item"><b>5. Descartas</b><br>Si no te vas sin descartar, colocas una carta sobre el pozo.</div>
+</div>
+<div class="actions"><button class="btn secondary" onclick="go('mano')">Atrás</button><button class="btn" onclick="complete('turno');go('bajadas')">Siguiente</button></div>
+</div>
+</section>
+
+<section id="bajadas" class="section">
+<div class="card">
+<h2>5. Qué significa bajar</h2>
+<p class="lead">Bajar es colocar sobre la mesa un grupo de cartas del mismo valor. Las bajadas pertenecen a toda la pareja.</p>
+<div class="cards">
+<div class="playcard red">9♥</div><div class="playcard dark">9♠</div><div class="playcard red">9♦</div>
+</div>
+<p>Este grupo de tres nueves es una bajada válida.</p>
+<div class="cards">
+<div class="playcard dark">K♠</div><div class="playcard red">K♥</div><div class="playcard red">2♦</div>
+</div>
+<p>También puede ser válida porque hay más cartas naturales que comodines.</p>
+<div class="danger"><b>No sería válida</b> una bajada con dos naturales y dos comodines, porque siempre debe haber más naturales que comodines.</div>
+<div class="actions"><button class="btn secondary" onclick="go('turno')">Atrás</button><button class="btn" onclick="complete('bajadas');go('canastas')">Siguiente</button></div>
+</div>
+</section>
+
+<section id="canastas" class="section">
+<div class="card">
+<h2>6. Qué es una canasta</h2>
+<p class="lead">Una canasta es una bajada que llega a siete cartas del mismo valor.</p>
+<h3>Canasta limpia</h3>
+<p>No tiene comodines y vale 500 puntos.</p>
+<div class="cards"><div class="playcard red">7♥</div><div class="playcard dark">7♠</div><div class="playcard red">7♦</div><div class="playcard dark">7♣</div><div class="playcard red">7♥</div><div class="playcard dark">7♠</div><div class="playcard red">7♦</div></div>
+<h3>Canasta sucia</h3>
+<p>Incluye comodines y vale 300 puntos.</p>
+<div class="cards"><div class="playcard dark">K♠</div><div class="playcard red">K♥</div><div class="playcard red">K♦</div><div class="playcard dark">K♣</div><div class="playcard red">K♥</div><div class="playcard red">2♦</div><div class="playcard">JOKER</div></div>
+<div class="warn">La canasta de sietes vale 1,000 y debe bajarse completa desde la mano. La canasta de comodines vale 2,000.</div>
+<div class="actions"><button class="btn secondary" onclick="go('bajadas')">Atrás</button><button class="btn" onclick="complete('canastas');go('apertura')">Siguiente</button></div>
+</div>
+</section>
+
+<section id="apertura" class="section">
+<div class="card">
+<h2>7. Cómo abre un equipo</h2>
+<p class="lead">La primera vez que una pareja baja cartas en una mano, debe alcanzar una cantidad mínima de puntos.</p>
+<table class="table">
+<tr><th>Marcador acumulado</th><th>Apertura mínima</th></tr>
+<tr><td>0 a 2,499</td><td>80 puntos</td></tr>
+<tr><td>2,500 a 4,999</td><td>120 puntos</td></tr>
+<tr><td>5,000 a 7,500</td><td>150 puntos</td></tr>
+</table>
+<div class="warn">La apertura puede incluir varias bajadas hechas en el mismo turno, siempre que juntas alcancen el mínimo.</div>
+<div class="actions"><button class="btn secondary" onclick="go('canastas')">Atrás</button><button class="btn" onclick="complete('apertura');go('pozo')">Siguiente</button></div>
+</div>
+</section>
+
+<section id="pozo" class="section">
+<div class="card">
+<h2>8. Cómo funciona el pozo</h2>
+<p class="lead">El pozo es la pila de descartes. Puede crecer mucho y llevárselo puede cambiar toda la mano.</p>
+<div class="rule"><b>Para tomarlo:</b> necesitas dos cartas naturales iguales a la carta superior del descarte.</div>
+<div class="rule"><b>Ejemplo:</b> si arriba hay un rey, necesitas dos reyes naturales en tu mano.</div>
+<div class="rule"><b>Momento:</b> puedes tomarlo usando la carta que acaba de descartar el jugador anterior.</div>
+<div class="rule"><b>Vulnerarlo:</b> solo se puede hacer con comodines. Los treses rojos no sirven.</div>
+<div class="warn">Cuando te llevas el pozo, todas sus cartas pasan a tu mano. Por eso hay que pensar si podrás acomodarlas y si no estás regalando demasiados puntos.</div>
+<div class="actions"><button class="btn secondary" onclick="go('apertura')">Atrás</button><button class="btn" onclick="complete('pozo');go('cierre')">Siguiente</button></div>
+</div>
+</section>
+
+<section id="cierre" class="section">
+<div class="card">
+<h2>9. Cómo termina una mano</h2>
+<p class="lead">Irse significa quedarse sin cartas.</p>
+<div class="grid">
+<div class="stat"><strong>+100</strong>Irse descartando la última carta.</div>
+<div class="stat"><strong>+200</strong>Irse sin descartar.</div>
+</div>
+<div class="warn">Irse sin descartar es mejor porque vale más y no deja una última carta que el rival pueda usar para tomar el pozo.</div>
+<div class="danger"><b>Regla crítica:</b> si tu equipo no logró cerrar al menos una canasta, todos los puntos de esa mano cuentan en negativo.</div>
+<div class="actions"><button class="btn secondary" onclick="go('pozo')">Atrás</button><button class="btn" onclick="complete('cierre');go('especiales')">Siguiente</button></div>
+</div>
+</section>
+
+<section id="especiales" class="section">
+<div class="card">
+<h2>10. Reglas especiales</h2>
+<div class="rule"><b>Tres rojo:</b> vale 200 puntos.</div>
+<div class="rule"><b>Cuatro treses rojos:</b> si la misma pareja obtiene los cuatro, valen 1,600 en total.</div>
+<div class="rule"><b>Sin canasta cerrada:</b> cada tres rojo vale −200 y los puntos de las cartas restantes en mano se duplican.</div>
+<div class="rule"><b>Canasta de comodines:</b> vale 2,000 y debe iniciarse antes de tomar el pozo.</div>
+<div class="rule"><b>Canasta de comodines incompleta:</b> resta 2,000.</div>
+<div class="rule"><b>Canasta de sietes:</b> vale 1,000 y debe bajarse de mano.</div>
+<div class="rule"><b>Canasta de canastas:</b> hacer siete canastas en una mano da 1,000 adicionales.</div>
+<div class="actions"><button class="btn secondary" onclick="go('cierre')">Atrás</button><button class="btn" onclick="complete('especiales');go('puntos')">Siguiente</button></div>
+</div>
+</section>
+
+<section id="puntos" class="section">
+<div class="card">
+<h2>11. Cómo se cuentan los puntos</h2>
+<p class="lead">Al terminar la mano se suman bonos y cartas bajadas, y se restan las cartas que quedaron en mano.</p>
+<div class="step"><div class="stepnum">1</div><div>Suma el valor de todas las cartas bajadas.</div></div>
+<div class="step"><div class="stepnum">2</div><div>Suma bonos por canastas, treses rojos e ida.</div></div>
+<div class="step"><div class="stepnum">3</div><div>Resta el valor de las cartas que quedaron en la mano.</div></div>
+<div class="step"><div class="stepnum">4</div><div>Aplica penalizaciones especiales si no cerraste canasta.</div></div>
+<div class="actions"><button class="btn secondary" onclick="go('especiales')">Atrás</button><button class="btn" onclick="complete('puntos');go('practica')">Practicar</button></div>
+</div>
+</section>
+
+<section id="practica" class="section">
+<div class="card">
+<h2>12. Práctica guiada</h2>
+<div id="practiceBox"></div>
+<div class="actions"><button class="btn secondary" onclick="go('puntos')">Atrás</button><button class="btn" id="nextPractice" onclick="nextPractice()" disabled>Siguiente</button></div>
+</div>
+</section>
+
+<section id="examen" class="section">
+<div class="card">
+<h2>13. Examen final</h2>
+<p class="lead">Necesitas 12 de 14 para aprobar.</p>
+<div id="examBox"></div>
+<div class="actions"><button class="btn secondary" onclick="go('practica')">Volver</button><button class="btn gold" id="startExam" onclick="startExam()">Comenzar examen</button></div>
+</div>
+</section>
+
+<section id="acordeon" class="section">
+<div class="card">
+<h2>Acordeón rápido</h2>
+<details open><summary>¿Con cuántos puntos se abre?</summary><p>80 con menos de 2,500; 120 entre 2,500 y 4,999; 150 desde 5,000.</p></details>
+<details><summary>¿Cómo se toma el pozo?</summary><p>Con dos cartas naturales iguales al descarte superior.</p></details>
+<details><summary>¿Cuánto valen las canastas?</summary><p>Limpia 500, sucia 300, sietes 1,000, comodines 2,000 y siete canastas dan 1,000 extra.</p></details>
+<details><summary>¿Cómo funcionan los treses rojos?</summary><p>200 cada uno; cuatro juntos valen 1,600. Sin canasta cerrada se vuelven negativos y duplican la penalización de la mano.</p></details>
+<details><summary>¿Cuánto vale irse?</summary><p>100 descartando y 200 sin descartar.</p></details>
+<details><summary>¿Qué pasa si no cerramos ninguna canasta?</summary><p>Todos los puntos de la mano cuentan en negativo.</p></details>
+<div class="actions"><button class="btn" onclick="complete('acordeon')">Marcar como revisado</button></div>
+</div>
+</section>
+
+<section id="marcador" class="section">
+<div class="card">
+<h2>Calculadora rápida</h2>
+<div class="calc-row"><label>Canastas limpias × 500</label><input type="number" min="0" value="0" data-points="500"></div>
+<div class="calc-row"><label>Canastas sucias × 300</label><input type="number" min="0" value="0" data-points="300"></div>
+<div class="calc-row"><label>Canastas de sietes × 1,000</label><input type="number" min="0" value="0" data-points="1000"></div>
+<div class="calc-row"><label>Canastas de comodines completas × 2,000</label><input type="number" min="0" value="0" data-points="2000"></div>
+<div class="calc-row"><label>Canastas de comodines incompletas × −2,000</label><input type="number" min="0" value="0" data-points="-2000"></div>
+<div class="calc-row"><label>¿Cuatro treses rojos?</label><input type="checkbox" id="fourReds"></div>
+<div class="calc-row"><label>Treses rojos individuales</label><input type="number" min="0" max="3" value="0" id="redCount"></div>
+<div class="calc-row"><label>¿Siete canastas?</label><input type="checkbox" id="sevenCanastas"></div>
+<div class="calc-row"><label>¿Se fue descartando?</label><input type="checkbox" id="wentOut"></div>
+<div class="calc-row"><label>¿Se fue sin descartar?</label><input type="checkbox" id="wentOutClean"></div>
+<div class="calc-row"><label>Puntos de cartas bajadas</label><input type="number" value="0" id="cardPoints"></div>
+<div class="calc-row"><label>Puntos restantes en mano</label><input type="number" value="0" id="handPenalty"></div>
+<div class="calc-row"><label>¿Cerró al menos una canasta?</label><input type="checkbox" id="closedCanasta" checked></div>
+<div class="total" id="total">0 puntos</div>
+<p class="small">La calculadora aplica automáticamente la penalización por no cerrar canasta.</p>
+</div>
+</section>
+
+</main>
+
+<script>
+const completed=new Set(JSON.parse(localStorage.getItem('canastaCompleted')||'[]'));
+const sections=[...document.querySelectorAll('.section')];
+const navBtns=[...document.querySelectorAll('#nav button')];
+function go(id){sections.forEach(s=>s.classList.toggle('active',s.id===id));navBtns.forEach(b=>b.classList.toggle('active',b.dataset.target===id));window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});updateProgress()}
+navBtns.forEach(b=>b.addEventListener('click',()=>go(b.dataset.target)));
+function complete(id){completed.add(id);localStorage.setItem('canastaCompleted',JSON.stringify([...completed]));updateProgress()}
+function updateProgress(){document.getElementById('progress').style.width=Math.min(100,Math.round((completed.size/14)*100))+'%'}
+updateProgress();
+
+const practice=[
+{q:'¿Dónde se sienta tu compañero?',opts:['A tu lado','Frente a ti','En cualquier lugar'],correct:1,why:'Las parejas se sientan enfrentadas.'},
+{q:'¿Qué haces primero en tu turno?',opts:['Descartar','Tomar cartas','Contar puntos'],correct:1,why:'Primero robas del mazo o tomas el pozo.'},
+{q:'¿Cuántas cartas forman una canasta?',opts:['5','6','7'],correct:2,why:'Una canasta se completa con siete cartas.'},
+{q:'Hay dos naturales y dos comodines. ¿Es válida la bajada?',opts:['Sí','No'],correct:1,why:'Siempre debe haber más naturales que comodines.'},
+{q:'El descarte superior es un rey. ¿Qué necesitas para tomar el pozo?',opts:['Dos reyes naturales','Un rey y un joker','Dos comodines'],correct:0,why:'Se requieren dos cartas naturales iguales al descarte.'},
+{q:'Tu equipo termina sin cerrar ninguna canasta. ¿Qué ocurre?',opts:['Se anulan los puntos','Todos cuentan en negativo','Solo se restan las cartas en mano'],correct:1,why:'Sin una canasta cerrada, toda la mano se vuelve negativa.'}
+];
+let pIndex=0;
+function renderPractice(){const p=practice[pIndex];document.getElementById('practiceBox').innerHTML=`<h3>Situación ${pIndex+1} de ${practice.length}</h3><p class="lead">${p.q}</p>${p.opts.map((o,i)=>`<button class="quiz-option" onclick="answerPractice(${i},this)">${o}</button>`).join('')}<div class="feedback" id="pFeedback"></div>`;document.getElementById('nextPractice').disabled=true;document.getElementById('nextPractice').textContent=pIndex===practice.length-1?'Ir al examen':'Siguiente'}
+function answerPractice(i,el){const p=practice[pIndex];[...document.querySelectorAll('#practiceBox .quiz-option')].forEach((b,idx)=>{b.disabled=true;if(idx===p.correct)b.classList.add('correct')});if(i!==p.correct)el.classList.add('wrong');const f=document.getElementById('pFeedback');f.style.display='block';f.innerHTML=`<b>${i===p.correct?'Correcto.':'No exactamente.'}</b> ${p.why}`;document.getElementById('nextPractice').disabled=false}
+function nextPractice(){if(pIndex<practice.length-1){pIndex++;renderPractice()}else{complete('practica');go('examen')}}
+renderPractice();
+
+const exam=[
+['¿Cuántos jugadores participan?',['2','4','6'],1],
+['¿Dónde se sienta tu pareja?',['Frente a ti','A tu derecha','A tu izquierda'],0],
+['¿Cuántas cartas recibe cada jugador?',['9','11','13'],1],
+['¿Cuántas cartas forman una canasta?',['5','6','7'],2],
+['¿Cuánto vale una canasta limpia?',['300','500','1,000'],1],
+['¿Cuánto vale una canasta sucia?',['200','300','500'],1],
+['¿Qué necesitas para tomar el pozo?',['Dos naturales iguales al descarte','Un natural y un joker','Dos comodines'],0],
+['¿Qué debe haber en mayor cantidad?',['Comodines','Naturales','Pueden ser iguales'],1],
+['¿Cuánto vale irse sin descartar?',['100','150','200'],2],
+['¿Qué pasa si no cierras ninguna canasta?',['Todo se vuelve negativo','No pasa nada','Solo pierdes 100'],0],
+['¿Cuánto vale el joker?',['20','50','100'],1],
+['¿Cuánto vale la canasta de sietes?',['500','1,000','2,000'],1],
+['¿Cuánto vale una canasta de comodines completa?',['1,000','1,500','2,000'],2],
+['¿Cuántos puntos se necesitan para ganar?',['5,000','7,500','10,000'],1]
+];
+let eIndex=0,eScore=0;
+function startExam(){eIndex=0;eScore=0;document.getElementById('startExam').style.display='none';renderExam()}
+function renderExam(){const box=document.getElementById('examBox');if(eIndex>=exam.length){const passed=eScore>=12;box.innerHTML=`<div class="scorebox">${passed?'🎉 Aprobado':'📚 Hay que repasar'} — ${eScore} de ${exam.length}</div><p class="lead">${passed?'Ya estás oficialmente listo para jugar con Ale y Mau.':'Revisa los módulos y vuelve a intentarlo.'}</p>`;document.getElementById('startExam').style.display='inline-block';document.getElementById('startExam').textContent='Repetir examen';if(passed)complete('examen');return}const [q,opts,correct]=exam[eIndex];box.innerHTML=`<h3>Pregunta ${eIndex+1} de ${exam.length}</h3><p class="lead">${q}</p>${opts.map((o,i)=>`<button class="quiz-option" onclick="answerExam(${i},this)">${o}</button>`).join('')}`}
+function answerExam(i,el){const correct=exam[eIndex][2];[...document.querySelectorAll('#examBox .quiz-option')].forEach((b,idx)=>{b.disabled=true;if(idx===correct)b.classList.add('correct')});if(i===correct)eScore++;else el.classList.add('wrong');setTimeout(()=>{eIndex++;renderExam()},650)}
+
+const calcInputs=[...document.querySelectorAll('[data-points],#fourReds,#redCount,#sevenCanastas,#wentOut,#wentOutClean,#cardPoints,#handPenalty,#closedCanasta')];
+calcInputs.forEach(el=>{el.addEventListener('input',calculate);el.addEventListener('change',calculate)});
+function calculate(){
+ let bonuses=0;
+ document.querySelectorAll('[data-points]').forEach(el=>bonuses+=(Number(el.value)||0)*Number(el.dataset.points));
+ if(document.getElementById('fourReds').checked) bonuses+=1600; else bonuses+=(Number(document.getElementById('redCount').value)||0)*200;
+ if(document.getElementById('sevenCanastas').checked) bonuses+=1000;
+ if(document.getElementById('wentOutClean').checked) bonuses+=200; else if(document.getElementById('wentOut').checked) bonuses+=100;
+ bonuses+=Number(document.getElementById('cardPoints').value)||0;
+ const hand=Number(document.getElementById('handPenalty').value)||0;
+ const closed=document.getElementById('closedCanasta').checked;
+ let total;
+ if(closed){total=bonuses-hand}else{
+   const reds=document.getElementById('fourReds').checked?4:(Number(document.getElementById('redCount').value)||0);
+   total=-Math.abs(bonuses)-(reds>0?hand*2:hand)-(reds*200);
+ }
+ document.getElementById('total').textContent=total.toLocaleString('es-MX')+' puntos';
+}
+calculate();
+</script>
+</body>
+</html>
